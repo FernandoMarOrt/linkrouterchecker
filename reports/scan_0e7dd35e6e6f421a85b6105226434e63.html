@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkRot Report — https://mryoucoffee.com/</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #222536;
+    --border: #2e3148;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --accent: #6366f1;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --radius: 10px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 0; font-size: 14px; }
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .topbar h1 { font-size: 16px; font-weight: 600; color: var(--text); }
+  .topbar .url { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .topbar .meta { font-size: 12px; color: var(--muted); text-align: right; }
+  .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+  .stats-grid { display: grid; grid-template-columns: auto 1fr; gap: 2rem; margin-bottom: 2.5rem; align-items: center; }
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .donut-label { font-size: 13px; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1rem; }
+  .card .num { font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .card .label { font-size: 12px; color: var(--muted); }
+  .num-ok { color: var(--ok); }
+  .num-error { color: var(--error); }
+  .num-warn { color: var(--warn); }
+  .num-neutral { color: var(--accent); }
+  .section { margin-bottom: 2.5rem; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .section-header h2 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-error { background: var(--error); }
+  .dot-warn { background: var(--warn); }
+  .dot-ok { background: var(--ok); }
+  .filter-input { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: var(--text); font-size: 13px; width: 220px; outline: none; }
+  .filter-input:focus { border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  thead { background: var(--surface2); }
+  th { padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  td a { color: var(--accent); text-decoration: none; font-size: 13px; }
+  td a:hover { text-decoration: underline; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge-ok { background: #14532d; color: #86efac; }
+  .badge-error { background: #450a0a; color: #fca5a5; }
+  .badge-redirect { background: #451a03; color: #fde68a; }
+  .empty { text-align: center; padding: 2.5rem; color: var(--muted); }
+  .empty svg { margin-bottom: 12px; opacity: 0.4; }
+  .progress-bar { background: var(--surface2); border-radius: 999px; height: 6px; margin-top: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+  .footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .tag-pages { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>🔗 LinkRot Checker</h1>
+    <div class="url">https://mryoucoffee.com/</div>
+  </div>
+  <div class="meta">
+    Generated: 2026-06-01 16:05:14<br>
+    Duration: 16.64s &nbsp;·&nbsp; <span class="tag-pages">141 pages crawled</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="stats-grid">
+    <div class="donut-wrap">
+      <svg width="100" height="100" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#2e3148" stroke-width="10"/>
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#22c55e" stroke-width="10"
+          stroke-dasharray="283" stroke-dashoffset="8"
+          stroke-linecap="round" transform="rotate(-90 50 50)"/>
+        <text x="50" y="54" text-anchor="middle" fill="#22c55e" font-size="18" font-weight="700" font-family="sans-serif">97%</text>
+      </svg>
+      <span class="donut-label">health score</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="num num-neutral">150</div>
+        <div class="label">Total links</div>
+      </div>
+      <div class="card">
+        <div class="num num-ok">145</div>
+        <div class="label">OK</div>
+      </div>
+      <div class="card">
+        <div class="num num-error">5</div>
+        <div class="label">Broken</div>
+      </div>
+      <div class="card">
+        <div class="num num-warn">47</div>
+        <div class="label">Redirects</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Broken Links -->
+  <div class="section">
+    <div class="section-header">
+      <h2><span class="dot dot-error"></span> Broken links (5)</h2>
+      <input class="filter-input" type="text" placeholder="Filter broken links…" oninput="filterTable('broken-table', this.value)">
+    </div>
+    <table id='broken-table'><thead><tr><th>URL</th><th>Status</th><th>Found on</th><th>Anchor text</th><th>Time</th></tr></thead><tbody>
+        <tr>
+          <td><a href="https://mryoucoffee.com/producto/cafe-guatemala-chimaltenango-especialidad-premium-organico/" target="_blank" title="https://mryoucoffee.com/producto/cafe-guatemala-chimaltenango-especialidad-premium-organico/">https://mryoucoffee.com/producto/cafe-guatemala-chimaltenango-especial…</a></td>
+          <td><span class="badge badge-error">404 Not Found</span></td>
+          <td class="muted" title="https://mryoucoffee.com/">https://mryoucoffee.com/</td>
+          <td class="muted">Café SupremoEste café premium, cultivado…</td>
+          <td class="muted">234.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/producto/cafe-de-etiopia-tirtira-goyo-una-joya-del-cafe-de-especialidad/" target="_blank" title="https://mryoucoffee.com/producto/cafe-de-etiopia-tirtira-goyo-una-joya-del-cafe-de-especialidad/">https://mryoucoffee.com/producto/cafe-de-etiopia-tirtira-goyo-una-joya…</a></td>
+          <td><span class="badge badge-error">404 Not Found</span></td>
+          <td class="muted" title="https://mryoucoffee.com/">https://mryoucoffee.com/</td>
+          <td class="muted">Café las ChiapasEste café de especialida…</td>
+          <td class="muted">188.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-productos/" target="_blank" title="https://mryoucoffee.com/nuestros-productos/">https://mryoucoffee.com/nuestros-productos/</a></td>
+          <td><span class="badge badge-error">404 Not Found</span></td>
+          <td class="muted" title="https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/">https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/</td>
+          <td class="muted">café de especialidad</td>
+          <td class="muted">297.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/politica-de-cookies/" target="_blank" title="https://mryoucoffee.com/politica-de-cookies/">https://mryoucoffee.com/politica-de-cookies/</a></td>
+          <td><span class="badge badge-error">404 Not Found</span></td>
+          <td class="muted" title="https://mryoucoffee.com/aviso-legal/">https://mryoucoffee.com/aviso-legal/</td>
+          <td class="muted">Política de Cookies</td>
+          <td class="muted">93.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://sedeagpd.gob.es/sede-electronica-web/" target="_blank" title="https://sedeagpd.gob.es/sede-electronica-web/">https://sedeagpd.gob.es/sede-electronica-web/</a></td>
+          <td><span class="badge badge-error">500 Server Error</span></td>
+          <td class="muted" title="https://mryoucoffee.com/politica-de-privacidad/">https://mryoucoffee.com/politica-de-privacidad/</td>
+          <td class="muted">Agencia Española de Protección de Datos</td>
+          <td class="muted">188.0ms</td>
+        </tr></tbody></table>
+  </div>
+
+  <!-- Redirects -->
+  <div class="section">
+    <div class="section-header">
+      <h2><span class="dot dot-warn"></span> Redirects (47)</h2>
+      <input class="filter-input" type="text" placeholder="Filter redirects…" oninput="filterTable('redirect-table', this.value)">
+    </div>
+    <table id='redirect-table'><thead><tr><th>URL</th><th>Code</th><th>Destination</th><th>Time</th></tr></thead><tbody>
+        <tr>
+          <td><a href="https://www.nacwithyou.com/" target="_blank" title="https://www.nacwithyou.com/">https://www.nacwithyou.com/</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://nacwithyou.com/">https://nacwithyou.com/</td>
+          <td class="muted">1766.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/checkout/" target="_blank" title="https://mryoucoffee.com/checkout/">https://mryoucoffee.com/checkout/</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/carrito-de-compra/">https://mryoucoffee.com/carrito-de-compra/</td>
+          <td class="muted">532.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1224" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1224">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-t…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/</td>
+          <td class="muted">156.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1009" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1009">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-t…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/</td>
+          <td class="muted">172.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1011" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1011">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-t…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/</td>
+          <td class="muted">313.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1007" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=1007">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-t…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/</td>
+          <td class="muted">344.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=567" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-to-cart=567">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/?add-t…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/</td>
+          <td class="muted">516.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/?add-to-cart=1007" target="_blank" title="https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/?add-to-cart=1007">https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/?add-…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/">https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/</td>
+          <td class="muted">469.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/?add-to-cart=163" target="_blank" title="https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/?add-to-cart=163">https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/?add-…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/">https://mryoucoffee.com/como-hacer-cafe-en-la-chemex-1/</td>
+          <td class="muted">313.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F" target="_blank" title="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F">https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fm…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://www.facebook.com/share_channel/?type=reshare&amp;link=https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F&amp;app_id=966242223397117&amp;source_surface=external_reshare&amp;display&amp;hashtag">https://www.facebook.com/share_channel/?type=reshare&amp;link=ht…</td>
+          <td class="muted">547.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://twitter.com/intent/tweet?text=%C2%BFC%C3%B3mo+hacer+caf%C3%A9+en+la+Chemex%3F+-+Mr+You+Coffee.+https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F" target="_blank" title="https://twitter.com/intent/tweet?text=%C2%BFC%C3%B3mo+hacer+caf%C3%A9+en+la+Chemex%3F+-+Mr+You+Coffee.+https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F">https://twitter.com/intent/tweet?text=%C2%BFC%C3%B3mo+hacer+…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://x.com/intent/tweet?text=%C2%BFC%C3%B3mo+hacer+caf%C3%A9+en+la+Chemex%3F+-+Mr+You+Coffee.+https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F">https://x.com/intent/tweet?text=%C2%BFC%C3%B3mo+hacer+caf%C3…</td>
+          <td class="muted">640.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F" target="_blank" title="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F">https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://www.linkedin.com/uas/login?session_redirect=https%3A%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini%3Dtrue%26url%3Dhttps%253A%252F%252Fmryoucoffee.com%252Fcomo-hacer-cafe-en-la-chemex-1%252F">https://www.linkedin.com/uas/login?session_redirect=https%3A…</td>
+          <td class="muted">625.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://pinterest.com/pin/find/?url=https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F" target="_blank" title="https://pinterest.com/pin/find/?url=https%3A%2F%2Fmryoucoffee.com%2Fcomo-hacer-cafe-en-la-chemex-1%2F">https://pinterest.com/pin/find/?url=https%3A%2F%2Fmryoucoffe…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://www.pinterest.com/search/pins/?q=domain:mryoucoffee.com">https://www.pinterest.com/search/pins/?q=domain:mryoucoffee.…</td>
+          <td class="muted">641.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="http://ec.europa.eu/consumers/odr/" target="_blank" title="http://ec.europa.eu/consumers/odr/">http://ec.europa.eu/consumers/odr/</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://consumer-redress.ec.europa.eu/site-relocation_en">https://consumer-redress.ec.europa.eu/site-relocation_en</td>
+          <td class="muted">812.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/tazas-y-vasos/tazas-artesanales-mr-you-coffee/?add-to-cart=1002" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/tazas-y-vasos/tazas-artesanales-mr-you-coffee/?add-to-cart=1002">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/tazas-…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/tazas-y-vasos/tazas-artesanales-mr-you-coffee/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/tazas-…</td>
+          <td class="muted">172.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/?add-to-cart=1007" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/?add-to-cart=1007">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">641.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/?add-to-cart=1011" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/?add-to-cart=1011">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">672.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/?add-to-cart=1005" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/?add-to-cart=1005">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/kit-cafetera-v60-cafe-especialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">391.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/?add-to-cart=567" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/?add-to-cart=567">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">157.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/?add-to-cart=163" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/?add-to-cart=163">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">359.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/?add-to-cart=1005" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/?add-to-cart=1005">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-cold-brew-mejor-cafe-frio/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">218.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/?add-to-cart=1011" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/?add-to-cart=1011">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">360.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/?add-to-cart=1009" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/?add-to-cart=1009">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">500.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/?add-to-cart=1005" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/?add-to-cart=1005">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-aeropress-cafe-perfecto/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">921.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/?add-to-cart=1007" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/?add-to-cart=1007">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">469.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/?add-to-cart=1011" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/?add-to-cart=1011">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">547.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/?add-to-cart=1009" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/?add-to-cart=1009">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtro-cafetera-chemex/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">766.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/?add-to-cart=1005" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/?add-to-cart=1005">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2…</td>
+          <td class="muted">203.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/?add-to-cart=1002" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/?add-to-cart=1002">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2…</td>
+          <td class="muted">187.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/?add-to-cart=163" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/?add-to-cart=163">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/2…</td>
+          <td class="muted">343.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/1/" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/1/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/page/1…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/</td>
+          <td class="muted">375.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/?add-to-cart=567" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/?add-to-cart=567">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">422.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/?add-to-cart=1011" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/?add-to-cart=1011">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">594.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/?add-to-cart=1007" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/?add-to-cart=1007">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/cafetera-chemex/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">547.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/te/?add-to-cart=1224" target="_blank" title="https://mryoucoffee.com/categoria-producto/te/?add-to-cart=1224">https://mryoucoffee.com/categoria-producto/te/?add-to-cart=1…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/te/">https://mryoucoffee.com/categoria-producto/te/</td>
+          <td class="muted">234.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/tazas-y-vasos/?add-to-cart=1002" target="_blank" title="https://mryoucoffee.com/categoria-producto/tazas-y-vasos/?add-to-cart=1002">https://mryoucoffee.com/categoria-producto/tazas-y-vasos/?ad…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/tazas-y-vasos/">https://mryoucoffee.com/categoria-producto/tazas-y-vasos/</td>
+          <td class="muted">422.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1009" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1009">https://mryoucoffee.com/categoria-producto/cafeteras/?add-to…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/">https://mryoucoffee.com/categoria-producto/cafeteras/</td>
+          <td class="muted">406.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1011" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1011">https://mryoucoffee.com/categoria-producto/cafeteras/?add-to…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/">https://mryoucoffee.com/categoria-producto/cafeteras/</td>
+          <td class="muted">297.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1007" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1007">https://mryoucoffee.com/categoria-producto/cafeteras/?add-to…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/">https://mryoucoffee.com/categoria-producto/cafeteras/</td>
+          <td class="muted">219.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=567" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=567">https://mryoucoffee.com/categoria-producto/cafeteras/?add-to…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/">https://mryoucoffee.com/categoria-producto/cafeteras/</td>
+          <td class="muted">282.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1005" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=1005">https://mryoucoffee.com/categoria-producto/cafeteras/?add-to…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/">https://mryoucoffee.com/categoria-producto/cafeteras/</td>
+          <td class="muted">391.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=163" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/?add-to-cart=163">https://mryoucoffee.com/categoria-producto/cafeteras/?add-to…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/">https://mryoucoffee.com/categoria-producto/cafeteras/</td>
+          <td class="muted">421.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/?add-to-cart=163" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/?add-to-cart=163">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">422.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/?add-to-cart=567" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/?add-to-cart=567">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">203.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/?add-to-cart=1011" target="_blank" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/?add-to-cart=1011">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafeteras/filtros/filtros-cafetera-aeropress/">https://mryoucoffee.com/nuestros-cafes-de-epecialidad/cafete…</td>
+          <td class="muted">422.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/filtros/?add-to-cart=567" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/filtros/?add-to-cart=567">https://mryoucoffee.com/categoria-producto/cafeteras/filtros…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/filtros/">https://mryoucoffee.com/categoria-producto/cafeteras/filtros…</td>
+          <td class="muted">375.0ms</td>
+        </tr>
+        <tr>
+          <td><a href="https://mryoucoffee.com/categoria-producto/cafeteras/filtros/?add-to-cart=1005" target="_blank" title="https://mryoucoffee.com/categoria-producto/cafeteras/filtros/?add-to-cart=1005">https://mryoucoffee.com/categoria-producto/cafeteras/filtros…</a></td>
+          <td><span class="badge badge-redirect">200</span></td>
+          <td class="muted" title="https://mryoucoffee.com/categoria-producto/cafeteras/filtros/">https://mryoucoffee.com/categoria-producto/cafeteras/filtros…</td>
+          <td class="muted">234.0ms</td>
+        </tr></tbody></table>
+  </div>
+
+</div>
+
+<div class="footer">
+  Generated by <strong>LinkRot Checker</strong> · 2026-06-01 16:05:14
+</div>
+
+<script>
+function filterTable(tableId, query) {
+  const table = document.getElementById(tableId);
+  if (!table) return;
+  const rows = table.querySelectorAll('tbody tr');
+  const q = query.toLowerCase();
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}LinkRot Checker — Scan{% endblock %}
+{% block content %}
+<div class="container" x-data="{ url: '', deep: false, scanning: false }">
+  <h1>🔗 LinkRot Checker</h1>
+  <p class="subtitle">Scan any website for broken links and get a detailed HTML report.</p>
+
+  <form action="/scan" method="POST"
+        hx-post="/scan" hx-target="body" hx-swap="outerHTML"
+        x-on:htmx:before-request="scanning = true">
+    <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+      <input
+        type="url"
+        name="url"
+        placeholder="https://example.com"
+        x-model="url"
+        required
+        :disabled="scanning"
+        style="flex: 1;"
+      >
+      <button type="submit" class="btn" :disabled="scanning || !url">
+        <span x-show="!scanning">Scan</span>
+        <span x-show="scanning">Scanning&hellip;</span>
+      </button>
+    </div>
+
+    <label style="display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; cursor: pointer;">
+      <input type="checkbox" name="deep" x-model="deep" :disabled="scanning">
+      Deep crawl — follow internal links across the entire site
+    </label>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+# OpenSpec SDD Configuration — linkrouterchecker
+# Generated: 2026-05-31
+# Mode: hybrid (OpenSpec + Engram)
+
+strict_tdd: false
+strict_tdd_reason: >
+  No test runner detected. No pytest/unittest config, no test files,
+  no pyproject.toml or pytest.ini. TDD cannot be enforced without a runner.
+  Adding tests is recommended as a first change.
+
+stack:
+  language: Python 3.11+
+  deps:
+    httpx: ">=0.27.0"
+    beautifulsoup4: ">=4.12.0"
+    rich: ">=13.0.0"
+  architecture:
+    - main.py: CLI entry point with argparse + asyncio runner
+    - checker.py: async crawler (crawl_page) + link checker (fetch_link) + orchestration (run_check)
+    - reporter.py: HTML report generator with dark theme, donut chart, filterable tables
+  async: asyncio + httpx.AsyncClient + Semaphore(concurrency)
+  conventions: flat module layout, descriptive names, type hints via typing + dataclasses
+  discrepancy: README describes linkrot/ package structure but files are flat in project root
+
+git:
+  enabled: false
+  note: Local-only project. No .git directory. Persistent memory via Engram only.
+
+testing:
+  runner: none
+  runner_detected: false
+  runner_attempted: pip list, glob for test_*.py, pytest.ini, setup.cfg, setup.py, pyproject.toml, tox.ini
+  reason: |
+    No test files exist. No pytest or unittest configuration found.
+    beautifulsoup4 is listed in requirements.txt but not installed.
+    httpx and rich are installed. No coverage, linter, type checker, or formatter detected.
+  layers:
+    unit: false
+    integration: false
+    e2e: false
+  coverage: false
+  linter: false
+  type_checker: false
+  formatter: false
+
+phases:
+  propose: enabled
+  spec: enabled
+  design: enabled
+  tasks: enabled
+  apply: enabled
+  verify: disabled
+  verify_reason: No test runner available for verification
+  archive: enabled

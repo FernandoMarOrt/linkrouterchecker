@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}LinkRot Checker — Scan Progress{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="/static/scan.css">
+{% endblock %}
+{% block content %}
+<div class="loader-page-wrap" x-data="scanApp('{{ task_id }}')" x-init="init()">
+
+  <div class="loader-header">
+    <h1>🔗 LinkRot Checker</h1>
+    <p class="subtitle" x-text="statusMessage">Starting&hellip;</p>
+    <a href="/" class="btn btn-ghost">&larr; New Scan</a>
+  </div>
+
+  <div class="loader-box" x-show="status === 'running'">
+    <div class="progress-track">
+      <div class="progress-bar"></div>
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <div class="log-section-title">Activity Log</div>
+      <div class="log-box" x-ref="log">
+        <template x-for="(msg, idx) in messages" :key="idx">
+          <div class="log-msg" x-text="msg"></div>
+        </template>
+      </div>
+    </div>
+
+    <div style="text-align: center; padding: 0.5rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="animation: spin 1s linear infinite; margin: 0 auto;">
+        <circle cx="12" cy="12" r="10" stroke="var(--border)" stroke-width="3"/>
+        <path d="M12 2a10 10 0 0 1 10 10" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="loader-box error-box" x-show="status === 'error'">
+    <p style="color: var(--error); font-size: 16px; font-weight: 600;">Scan Failed</p>
+    <p style="color: var(--text-muted); margin-top: 8px;" x-text="errorMessage"></p>
+    <a href="/" class="btn" style="margin-top: 1.5rem; display: inline-block;">Try Again</a>
+  </div>
+
+  <div x-show="status === 'done'" style="width: 100%;" x-html="reportContent"></div>
+
+</div>
+
+<script>
+function filterTable(tableId, query) {
+  var table = document.getElementById(tableId);
+  if (!table) return;
+  var rows = table.querySelectorAll('tbody tr');
+  var q = query.toLowerCase();
+  rows.forEach(function(row) {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+function scanApp(taskId) {
+  return {
+    taskId: taskId,
+    status: 'running',
+    statusMessage: 'Starting scan...',
+    progress: 0,
+    scanComplete: false,
+    messages: [],
+    stats: {
+      total_links: 0, ok_links: 0, broken_links: 0, redirects: 0,
+      pages_crawled: 0, duration_seconds: 0,
+      ok_pct: 0, broken_pct: 0, redirect_pct: 0,
+    },
+    errorMessage: '',
+    reportContent: '',
+    init() {
+      var self = this;
+      var evtSource = new EventSource('/scan/' + this.taskId + '/stream');
+
+      evtSource.addEventListener('progress', function(e) {
+        var data = JSON.parse(e.data);
+        self.messages = self.messages.slice(-199).concat(data.msg);
+        self.statusMessage = data.msg;
+        self.$nextTick(function() {
+          var log = self.$refs.log;
+          if (log) log.scrollTop = log.scrollHeight;
+        });
+      });
+
+      evtSource.addEventListener('complete', async function(e) {
+        var data = JSON.parse(e.data);
+        if (data.stats) {
+          var s = data.stats;
+          var total = s.total_links || 1;
+          s.ok_pct = Math.round(s.ok_links / total * 100);
+          s.broken_pct = Math.round(s.broken_links / total * 100);
+          s.redirect_pct = Math.round(s.redirects / total * 100);
+          self.stats = s;
+        }
+        self.status = 'done';
+        self.statusMessage = 'Scan complete!';
+        self.scanComplete = true;
+        evtSource.close();
+
+        try {
+          var resp = await fetch('/scan/' + self.taskId + '/report');
+          var html = await resp.text();
+          var styles = (html.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || []).join('\n');
+          var scripts = [];
+          html.replace(/<script[^>]*>([\s\S]*?)<\/script>/gi, function(m, code) {
+            scripts.push(code);
+          });
+          var bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+          var bodyContent = bodyMatch ? bodyMatch[1] : html;
+          
+          self.reportContent = styles + '\n' + bodyContent;
+          
+          self.$nextTick(function() {
+            scripts.forEach(function(code) {
+              try {
+                var el = document.createElement('script');
+                el.textContent = code;
+                document.body.appendChild(el);
+              } catch(_) {}
+            });
+          });
+        } catch (err) {
+          self.reportContent = '<p style="color:var(--error);padding:2rem;text-align:center;">Failed to load report.</p>';
+        }
+      });
+
+      evtSource.addEventListener('error', function() {
+        if (self.scanComplete) return;
+        self.status = 'error';
+        self.errorMessage = 'Connection lost — the server may have restarted.';
+        evtSource.close();
+      });
+    }
+  };
+}
+</script>
+{% endblock %}

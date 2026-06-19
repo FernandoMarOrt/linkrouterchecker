@@ -1,0 +1,185 @@
+# 🔗 LinkRot Checker
+
+> Scan any website for broken links and generate a beautiful HTML report.
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Async](https://img.shields.io/badge/async-httpx-purple)
+![Web](https://img.shields.io/badge/web-FastAPI+AlpineJS-teal)
+
+---
+
+## Features
+
+- **Fast async scanning** — checks dozens of links concurrently with `httpx` + `asyncio`
+- **Deep crawl mode** — follows internal links to scan an entire website
+- **Beautiful HTML report** — dark theme, health score donut, filterable tables
+- **Smart HEAD/GET fallback** — handles servers that reject HEAD requests
+- **Redirect tracking** — shows final destination of redirected URLs
+- **Colored terminal output** — real-time progress with `rich`
+- **Web interface** — browser-based UI with real-time SSE progress (FastAPI + Alpine.js + HTMX)
+
+---
+
+## Preview (CLI)
+
+```
+🔗 LinkRot Checker
+Target: https://example.com
+Mode: Deep crawl
+Concurrency: 20 requests
+
+Checking: https://example.com/old-page...
+
+Summary:
+  Pages crawled : 12
+  Total links   : 87
+  OK            : 79
+  Broken        : 5
+  Redirects     : 3
+  Duration      : 4.2s
+
+📄 Report saved: report_example_com.html
+```
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/youruser/linkrotchecker
+cd linkrotchecker
+pip install -r requirements.txt
+```
+
+---
+
+## Usage
+
+### CLI
+
+```bash
+# Scan a single page
+python main.py https://example.com
+
+# Deep crawl — follow all internal links
+python main.py https://example.com --deep
+
+# Custom output file
+python main.py https://example.com --output report.html
+
+# Increase concurrency for faster scans
+python main.py https://example.com --concurrency 40
+```
+
+#### CLI Options
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `--deep` | Follow internal links (full site scan) | off |
+| `--output`, `-o` | Output HTML path | `report_<domain>.html` |
+| `--concurrency`, `-c` | Max parallel requests | 20 |
+
+---
+
+### Web Interface
+
+Start the web server:
+
+```bash
+uvicorn web.app:app --host localhost --reload
+```
+
+Then open [http://localhost:8000](http://localhost:8000) in your browser.
+
+#### Screenshot
+
+```
+┌──────────────────────────────────────────────┐
+│  🔗 LinkRot Checker                          │
+│  Scan any website for broken links.          │
+│                                              │
+│  ┌──────────────────────────┐  ┌──────────┐ │
+│  │  https://example.com     │  │   Scan   │ │
+│  └──────────────────────────┘  └──────────┘ │
+│  ☐ Deep crawl — follow internal links       │
+└──────────────────────────────────────────────┘
+```
+
+#### Web Routes
+
+| Route | Method | Description |
+|-------|--------|-------------|
+| `/` | GET | Home page — scan form |
+| `/scan` | POST | Start a new scan (redirects to status page) |
+| `/scan/{id}` | GET | Scan progress / results page |
+| `/scan/{id}/stream` | GET | SSE endpoint — real-time progress events |
+| `/scan/{id}/report` | GET | Generated HTML report |
+
+#### How it works (web)
+
+1. Enter a URL on the home page and optionally enable **deep crawl**
+2. The app starts the scan in the background and redirects to a **status page**
+3. Progress updates stream in real-time via **Server-Sent Events (SSE)** — no polling
+4. When the scan completes, the **full HTML report is injected inline** on the same page
+5. Only **one scan at a time** — concurrent scans are queued with a 429 response
+
+---
+
+## HTML Report
+
+The generated report (same format for CLI and web) includes:
+
+- **Health score** — percentage of working links as a donut chart
+- **Broken links table** — URL, status code, source page, anchor text, response time
+- **Redirects table** — original URL, code, final destination
+- **Live filter** — filter any table by typing
+
+---
+
+## Project Structure
+
+```
+linkrotchecker/
+├── main.py              # CLI entry point
+├── requirements.txt
+├── web/                 # Web interface
+│   ├── app.py           # FastAPI app — routes, SSE, scan orchestrator
+│   └── templates/       # Jinja2 templates
+│       ├── base.html    # Layout + Alpine.js + HTMX
+│       ├── index.html   # Scan form
+│       └── scan.html    # Progress + results (SSE-driven)
+├── linkrot/             # Core library
+│   ├── __init__.py
+│   ├── checker.py       # Async crawler + link checker
+│   └── reporter.py      # HTML report generator
+└── reports/             # Generated scan reports
+```
+
+---
+
+## How It Works
+
+1. **Crawl** — fetches the target page(s) and extracts all `<a href>` links
+2. **Check** — sends concurrent HEAD requests (falls back to GET if needed)
+3. **Report** — generates a self-contained HTML file with all results
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| CLI | `argparse` + `rich` |
+| Async engine | `httpx` + `asyncio` |
+| HTML parsing | `beautifulsoup4` |
+| Web server | `FastAPI` + `uvicorn` |
+| Templates | `Jinja2` |
+| Frontend | `Alpine.js` + `HTMX` |
+| Real-time | SSE (Server-Sent Events) |
+
+---
+
+## License
+
+MIT © Your Name
